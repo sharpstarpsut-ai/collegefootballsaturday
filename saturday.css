@@ -29,7 +29,7 @@ h2 { font-size: clamp(1.65rem, 4.5vw, 3rem); }
 .hero-copy > p:not(.label) { max-width: 31ch; font-size: 1.15rem; }
 .label { font-size: .8rem; font-weight: 750; text-transform: uppercase; letter-spacing: .11em; color: var(--action); }
 .stadium img { display: block; width: 100%; height: auto; border-radius: .6rem; }
-.stadium figcaption, .credit { color: #435776; font-size: .85rem; margin-top: .65rem; }
+.credit { color: #435776; font-size: .85rem; margin-top: .65rem; }
 .button { display: inline-flex; gap: .75rem; align-items: center; background: var(--action); color: #fff; border-radius: .35rem; padding: .65rem 1rem; font-weight: 700; text-decoration: none; margin-top: 1rem; }
 .button:hover { text-decoration: underline; }
 .story { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1rem; }
@@ -41,10 +41,8 @@ h2 { font-size: clamp(1.65rem, 4.5vw, 3rem); }
 .app-callout { background: var(--byu-navy); color: #fff; align-self: stretch; }
 .app-callout p { margin-top: .8rem; max-width: 36ch; }
 .app-callout .button { color: var(--action); background: #fff; }
-.bowl-photo { margin-top: 1.25rem; }
-.bowl-photo img { display: block; width: 100%; height: auto; border-radius: .35rem; }
-.bowl-photo figcaption { font-size: .8rem; margin-top: .4rem; color: #d9e8ff; }
-.bowl-photo a { color: inherit; }
+.game-day-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.game-day-gallery img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .55rem; }
 .media-section { margin-block: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 1.25rem; }
 .media-section .label { margin-bottom: .4rem; }
 .intro { margin-block: .7rem 1.2rem; max-width: 69ch; }
