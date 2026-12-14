@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  --paper: var(--byu-ice);
+  --ink: var(--byu-navy);
+  --action: var(--byu-royal);
+  --line: #c2d4ee;
+  background: var(--paper);
+  color: var(--ink);
+  font: 100%/1.65 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--action); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #538fff; outline-offset: 4px; }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { line-height: 1.08; }
+h2 { font-size: clamp(1.65rem, 4.5vw, 3rem); }
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.masthead { background: var(--byu-navy); color: white; border-bottom: .3rem solid var(--action); }
+.nav, .nav-links, .footer { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.25rem; }
+.nav, .footer { justify-content: space-between; padding-block: 1rem; }
+.wordmark { font-family: var(--college-heading); text-transform: uppercase; }
+.nav a { color: white; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: 2rem; align-items: center; padding-block: clamp(2rem, 6vw, 5rem); }
+.hero h1 { font-size: clamp(2.65rem, 6.6vw, 6.2rem); margin-block: .45rem 1rem; }
+.hero h1 em { color: var(--action); font-style: normal; }
+.hero-copy > p:not(.label) { max-width: 31ch; font-size: 1.15rem; }
+.label { font-size: .8rem; font-weight: 750; text-transform: uppercase; letter-spacing: .11em; color: var(--action); }
+.stadium img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.stadium figcaption, .credit { color: #435776; font-size: .85rem; margin-top: .65rem; }
+.button { display: inline-flex; gap: .75rem; align-items: center; background: var(--action); color: #fff; border-radius: .35rem; padding: .65rem 1rem; font-weight: 700; text-decoration: none; margin-top: 1rem; }
+.button:hover { text-decoration: underline; }
+.story { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1rem; }
+.panel { border: 1px solid var(--line); border-radius: .55rem; padding: clamp(1.15rem, 3vw, 2rem); background: #fff; }
+.panel h2 { font-size: clamp(1.5rem, 3.5vw, 2.4rem); }
+.panel ol { margin-bottom: 0; padding-left: 1.5rem; }
+.panel ul { padding-left: 1.4rem; }
+.panel ol > li + li { margin-top: .55rem; }
+.app-callout { background: var(--byu-navy); color: #fff; align-self: stretch; }
+.app-callout p { margin-top: .8rem; max-width: 36ch; }
+.app-callout .button { color: var(--action); background: #fff; }
+.bowl-photo { margin-top: 1.25rem; }
+.bowl-photo img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+.bowl-photo figcaption { font-size: .8rem; margin-top: .4rem; color: #d9e8ff; }
+.bowl-photo a { color: inherit; }
+.media-section { margin-block: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 1.25rem; }
+.media-section .label { margin-bottom: .4rem; }
+.intro { margin-block: .7rem 1.2rem; max-width: 69ch; }
+.video, .tableau { width: 100%; display: block; border: 0; border-radius: .5rem; background: #dae6f8; }
+.video { aspect-ratio: 16 / 9; max-width: 58rem; background: var(--byu-navy); }
+.tableau { height: clamp(36rem, 73vw, 56rem); }
+.footer { border-top: 1px solid var(--line); font-size: .9rem; }
+
+@media (max-width: 46rem) {
+  .hero, .story { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(2.65rem, 10.5vw, 5.4rem); }
+}

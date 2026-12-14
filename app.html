@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay six late fourth-down decisions from college football rivalry games.">
+  <title>Fourth Down Lab | College Football Saturday</title>
+  <link rel="stylesheet" href="typography.css">
+  <style>
+    :root { color-scheme: light; color: var(--byu-navy); background: var(--byu-ice); font: 100%/1.6 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 59rem); margin: 2rem auto 4rem; }
+    a { color: var(--byu-royal); text-underline-offset: .2em; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; }
+    h1 { font-size: clamp(2.3rem, 7vw, 5.2rem); margin: .7rem 0; }
+    h2 { font-size: clamp(1.35rem, 4vw, 2.4rem); }
+    h3 { font-size: 1.2rem; }
+    .lead { max-width: 62ch; }
+    .picker { display: grid; gap: .25rem; margin: 1.25rem 0 0; max-width: 27rem; }
+    label { font-weight: 700; }
+    select, button { font: inherit; color: var(--byu-navy); background: white; border: 1px solid #7c9dcc; border-radius: .35rem; padding: .55rem .75rem; }
+    select { width: 100%; }
+    .game, .results { margin-top: 1rem; border: 1px solid #c2d4ee; border-radius: .75rem; background: white; padding: clamp(.85rem, 3vw, 1.75rem); }
+    .round { color: var(--byu-royal); font-weight: 750; margin-bottom: .4rem; }
+    .situation { margin: .5rem 0 1rem; }
+    .scoreboard { display: grid; grid-template-columns: 1fr minmax(6rem, .85fr) 1fr; border-radius: .45rem; overflow: hidden; background: var(--byu-navy); color: white; text-align: center; }
+    .score-team, .game-state { padding: .75rem .2rem; display: grid; align-content: center; }
+    .score-team { border-top: .32rem solid var(--team-accent); }
+    .team-code, .score { font-family: var(--college-heading); line-height: 1.1; }
+    .score { font-size: clamp(1.55rem, 4vw, 2.4rem); }
+    .game-state { align-content: center; background: #10396e; line-height: 1.35; }
+    .game-state strong { font-variant-numeric: tabular-nums; font-size: clamp(1rem, 3vw, 1.45rem); }
+    .timeout { font-size: .76rem; color: #e2eeff; }
+    .timeout-marks { display: flex; justify-content: center; gap: .2rem; margin: .25rem 0 .1rem; }
+    .timeout-marks i { width: .65rem; height: .22rem; background: #576e92; border-radius: 1rem; }
+    .timeout-marks .available { background: #d7e8ff; }
+
+    .field { display: grid; grid-template-columns: 1fr 10fr 1fr; min-height: clamp(6rem, 19vw, 12.5rem); margin-block: 1rem .5rem; border: .22rem solid var(--byu-navy); border-radius: .5rem; overflow: hidden; }
+    .end-zone { display: grid; place-items: center; background: var(--team); color: var(--team-ink); }
+    .end-zone span { writing-mode: vertical-rl; font: clamp(.65rem, 1.95vw, 1.5rem)/1 var(--college-heading); white-space: nowrap; }
+    .end-zone:first-child span { transform: rotate(180deg); }
+    .turf { position: relative; border-inline: 2px solid #fff; background: repeating-linear-gradient(90deg, #285f47 0 10%, #347154 10% 20%); }
+    .turf::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #d0ead8 calc(10% - 1px) 10%); }
+    .hashes { position: absolute; inset: 33% 0; background: repeating-linear-gradient(90deg, #e2f0e7 0 1px, transparent 1px 2%) top / 100% 5px no-repeat, repeating-linear-gradient(90deg, #e2f0e7 0 1px, transparent 1px 2%) bottom / 100% 5px no-repeat; }
+    .yard-labels { position: absolute; left: 5%; right: 5%; display: grid; grid-template-columns: repeat(9, 1fr); text-align: center; color: white; font: clamp(.58rem, 1.5vw, 1rem)/1 var(--college-heading); }
+    .yard-labels.top { top: 10%; }
+    .yard-labels.bottom { bottom: 10%; }
+    .marker { position: absolute; top: 0; bottom: 0; width: 3px; transform: translateX(-50%); }
+    .marker.scrimmage { left: var(--spot); background: #a9d4ff; }
+    .marker.first-down { left: var(--target); background: #ffda55; }
+    .ball { position: absolute; left: var(--spot); top: 50%; transform: translate(-50%, -50%) rotate(-25deg); width: 1.45rem; height: .84rem; border: 2px solid #fff; border-radius: 55%; background: #75401f; box-shadow: 0 1px 3px #102a19; }
+    .legend { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-bottom: 1rem; font-size: .86rem; }
+    .legend strong { display: inline-flex; align-items: center; gap: .3rem; }
+    .legend strong::before { content: ""; display: inline-block; width: .75rem; height: .28rem; border-radius: 1rem; background: var(--byu-royal); }
+    .legend .to-gain::before { background: #9a6600; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    button { font-weight: 750; cursor: pointer; }
+    button:hover:not(:disabled), .primary { background: var(--byu-royal); color: white; }
+    button:disabled { cursor: default; opacity: .68; }
+    button[aria-pressed="true"] { background: var(--byu-navy); color: white; opacity: 1; }
+    :focus-visible { outline: 3px solid #377bdf; outline-offset: 3px; }
+    .feedback { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid #c2d4ee; }
+    .feedback p, .results p { margin-top: .5rem; }
+    .comparison { padding-left: 1.25rem; margin: .6rem 0 1rem; }
+    .history { border-left: .25rem solid var(--byu-royal); padding: .75rem; background: #eef5ff; margin-bottom: 1rem; }
+    .note { margin-top: 1rem; color: #445b7a; font-size: .87rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="scratch.html">← College Football Saturday</a>
+    <h1>Fourth Down Lab</h1>
+    <p class="lead">Take the sideline in six real rivalry games. Read the score, clock, timeouts and field position, then make the call and see what happened in the original game.</p>
+    <div class="picker">
+      <label for="matchup">Choose a rivalry</label>
+      <select id="matchup"></select>
+    </div>
+    <section id="game" class="game" aria-labelledby="scenario-title">
+      <p id="round" class="round"></p>
+      <h2 id="scenario-title" tabindex="-1"></h2>
+      <p id="situation" class="situation"></p>
+      <div class="scoreboard" aria-label="Scoreboard">
+        <div id="offense-score" class="score-team"></div>
+        <div class="game-state">
+          <span>4th quarter</span>
+          <strong id="clock"></strong>
+          <span id="down"></span>
+        </div>
+        <div id="defense-score" class="score-team"></div>
+      </div>
+      <div id="field" class="field" aria-hidden="true">
+        <div class="end-zone" id="left-zone"><span></span></div>
+        <div class="turf">
+          <div class="hashes"></div>
+          <div class="yard-labels top"></div>
+          <div class="yard-labels bottom"></div>
+          <span class="marker scrimmage"></span>
+          <span class="marker first-down"></span>
+          <span class="ball"></span>
+        </div>
+        <div class="end-zone" id="right-zone"><span></span></div>
+      </div>
+      <div class="legend">
+        <strong id="spot"></strong><strong id="target" class="to-gain"></strong><span id="direction"></span>
+      </div>
+      <div class="actions" aria-label="Make the fourth-down call">
+        <button type="button" data-play="go">Go for it</button>
+        <button type="button" data-play="kick">Kick a field goal</button>
+        <button type="button" data-play="punt">Punt</button>
+      </div>
+      <div id="feedback" class="feedback" hidden>
+        <h3 id="outcome" tabindex="-1"></h3>
+        <p id="analysis"></p>
+        <ul id="comparison" class="comparison" aria-label="Modeled win chances"></ul>
+        <section class="history" aria-labelledby="history-title">
+          <h3 id="history-title">What happened</h3>
+          <p id="history"></p>
+          <a id="box-score">Official play-by-play</a>
+        </section>
+        <button type="button" id="next" class="primary">Next rivalry</button>
+      </div>
+    </section>
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" tabindex="-1">Final whistle</h2>
+      <p id="summary"></p>
+      <ol id="recap"></ol>
+      <button type="button" class="primary" id="restart">Play again</button>
+    </section>
+    <p class="note">The scoreboard shows the historical game state at the snap. Simulated win chances are illustrative, and field position runs left to right for the team making the call.</p>
+    <noscript>Turn on JavaScript to play Fourth Down Lab.</noscript>
+  </main>
+  <script>
+    const teams = {
+      BYU: { name: "BYU", color: "#0047ba", ink: "#fff" },
+      UTAH: { name: "Utah", color: "#a71830", ink: "#fff" },
+      ALA: { name: "Alabama", color: "#9e1b32", ink: "#fff" },
+      AUB: { name: "Auburn", color: "#03244d", ink: "#fff", accent: "#e87722" },
+      MICH: { name: "Michigan", color: "#00274c", ink: "#ffcb05", accent: "#ffcb05" },
+      MSU: { name: "Michigan State", color: "#18453b", ink: "#fff", zone: "MSU" },
+      ORE: { name: "Oregon", color: "#154733", ink: "#fee123", accent: "#fee123" },
+      WASH: { name: "Washington", color: "#4b2e83", ink: "#fff", zone: "Huskies" },
+      TEX: { name: "Texas", color: "#a84914", ink: "#fff" },
+      OU: { name: "Oklahoma", color: "#841617", ink: "#fff", zone: "Sooners" },
+      OSU: { name: "Ohio State", color: "#bb0000", ink: "#fff", zone: "Ohio St." }
+    };
+
+    const scenarios = [
+      {
+        rivalry: "BYU vs. Utah", year: 2024, date: "Nov. 9, 2024",
+        offense: "BYU", defense: "UTAH", score: [19, 21], timeouts: [0, 1], clock: "0:09",
+        position: 74, yards: 11, kickYards: 44,
+        setup: "BYU trails by two at the Utah 26 with nine seconds to play.",
+        plays: { go: 12, kick: 72, punt: 1 },
+        analysis: "A field goal gives BYU the lead. A fourth-down completion in bounds could use up the remaining clock.",
+        history: "Will Ferrin made the 44-yard field goal with three seconds left. BYU won 22–21.",
+        source: "https://storage.googleapis.com/byucougars-prod/2024/11/10/JOrFN16be9Cxww8nvjqp1co1TeBkwmPX85FMAKPk.pdf#page=15"
+      },
+      {
+        rivalry: "Alabama vs. Auburn", year: 2023, date: "Nov. 25, 2023",
+        offense: "ALA", defense: "AUB", score: [20, 24], timeouts: [1, 1], clock: "0:43",
+        position: 69, yards: 31, goal: true, kickYards: 49,
+        setup: "The Iron Bowl comes down to fourth-and-goal from the 31. Alabama needs four points to tie.",
+        plays: { go: 15, kick: 3, punt: 1 },
+        analysis: "A field goal still leaves Alabama behind. Going for a touchdown gives the Tide a chance to take the lead on this snap.",
+        history: "Jalen Milroe found Isaiah Bond in the end zone with 32 seconds left. Alabama won 27–24.",
+        source: "https://rolltide.com/documents/download/2023/11/25/Alabama_27__Auburn_24_Final_Game_Book.PDF#page=16"
+      },
+      {
+        rivalry: "Michigan vs. Michigan State", year: 2015, date: "Oct. 17, 2015",
+        offense: "MICH", defense: "MSU", score: [23, 21], timeouts: [0, 0], clock: "0:10",
+        position: 53, yards: 2,
+        setup: "Michigan leads by two at the Michigan State 47, with ten seconds and no timeouts on either side.",
+        plays: { go: 88, punt: 96 },
+        analysis: "A clean punt can run down the clock and send Michigan State deep. A failed conversion hands the Spartans the ball near midfield.",
+        history: "Michigan tried to punt. A mishandled snap became a 38-yard Jalen Watts-Jackson touchdown as time expired. Michigan State won 27–23.",
+        source: "https://mgoblue.com/sports/football/stats/2015/michigan-state/boxscore/2892"
+      },
+      {
+        rivalry: "Oregon vs. Washington", year: 2023, date: "Oct. 14, 2023",
+        offense: "ORE", defense: "WASH", score: [33, 29], timeouts: [1, 0], clock: "2:16",
+        position: 53, yards: 3,
+        setup: "Oregon leads by four at the Washington 47. The Huskies just used their last timeout.",
+        plays: { go: 76, punt: 72 },
+        analysis: "A conversion lets Oregon burn more clock. Punting leaves Washington more ground to cover if it gets the ball back.",
+        history: "Bo Nix threw incomplete. Washington took over and scored two plays later, then held on to win 36–33.",
+        source: "https://gohuskies.com/sports/football/stats/2023/oregon/boxscore/22407"
+      },
+      {
+        rivalry: "Texas vs. Oklahoma", year: 2023, date: "Oct. 7, 2023",
+        offense: "TEX", defense: "OU", score: [27, 27], timeouts: [2, 1], clock: "1:22",
+        position: 71, yards: 4, kickYards: 47,
+        setup: "The Red River Rivalry is tied. Texas faces fourth-and-four at the Oklahoma 29 after calling timeout.",
+        plays: { go: 49, kick: 62, punt: 41 },
+        analysis: "The kick can put Texas ahead immediately. A conversion could help run down the clock but risks turning the ball over on downs.",
+        history: "Bert Auburn made the 47-yard kick. Oklahoma answered with a touchdown with 15 seconds left and won 34–30.",
+        source: "https://texaslonghorns.com/sports/football/stats/2023/oklahoma/boxscore/15533"
+      },
+      {
+        rivalry: "Michigan vs. Ohio State", year: 2024, date: "Nov. 30, 2024",
+        offense: "MICH", defense: "OSU", score: [10, 10], timeouts: [2, 1], clock: "0:48",
+        position: 97, yards: 3, kickYards: 21,
+        setup: "Michigan is tied at the Ohio State 3 with under a minute left in Columbus.",
+        plays: { go: 52, kick: 85 },
+        analysis: "A short field goal puts Michigan ahead. A touchdown would give it a bigger cushion, but a failed try leaves the game tied.",
+        history: "Dominic Zvada made the 21-yard field goal. Michigan stopped Ohio State on its final drive and won 13–10.",
+        source: "https://mgoblue.com/sports/football/stats/2024/ohio-state/boxscore/27065"
+      }
+    ];
+
+    const byId = id => document.getElementById(id);
+    const buttons = [...document.querySelectorAll("[data-play]")];
+    const callNames = { go: "Go for it", kick: "Field goal", punt: "Punt" };
+    const decisions = new Map();
+    let round = 0;
+
+    function renderTeam(scoreboardId, fieldId, code, score, remaining) {
+      const team = teams[code];
+      const scoreboard = byId(scoreboardId);
+      scoreboard.style.setProperty("--team-accent", team.accent || team.color);
+      scoreboard.innerHTML = '<span class="team-code"></span><strong class="score"></strong><span class="timeout-marks" aria-hidden="true"></span><span class="timeout"></span>';
+      scoreboard.querySelector(".team-code").textContent = code;
+      scoreboard.querySelector(".score").textContent = score;
+      scoreboard.querySelector(".timeout").textContent = remaining + (remaining === 1 ? " timeout" : " timeouts");
+      const marks = scoreboard.querySelector(".timeout-marks");
+      for (let i = 0; i < 3; i += 1) {
+        const mark = document.createElement("i");
+        mark.classList.toggle("available", i < remaining);
+        marks.append(mark);
+      }
+      const endZone = byId(fieldId);
+      endZone.style.setProperty("--team", team.color);
+      endZone.style.setProperty("--team-ink", team.ink);
+      endZone.firstElementChild.textContent = team.zone || team.name;
+    }
+
+    function yardLine(scenario, position) {
+      if (position === 50) return "Midfield";
+      const code = position < 50 ? scenario.offense : scenario.defense;
+      return code + " " + Math.min(position, 100 - position);
+    }
+
+    function renderRound(moveFocus = true) {
+      const scenario = scenarios[round];
+      const target = Math.min(100, scenario.position + scenario.yards);
+      byId("matchup").value = round;
+      byId("game").hidden = false;
+      byId("results").hidden = true;
+      byId("feedback").hidden = true;
+      byId("round").textContent = "Situation " + (round + 1) + " of " + scenarios.length + " · " + scenario.date;
+      byId("scenario-title").textContent = scenario.rivalry;
+      byId("situation").textContent = scenario.setup;
+      byId("clock").textContent = scenario.clock;
+      byId("down").textContent = "4th & " + (scenario.goal ? "goal" : scenario.yards);
+      renderTeam("offense-score", "left-zone", scenario.offense, scenario.score[0], scenario.timeouts[0]);
+      renderTeam("defense-score", "right-zone", scenario.defense, scenario.score[1], scenario.timeouts[1]);
+      byId("field").style.setProperty("--spot", scenario.position + "%");
+      byId("field").style.setProperty("--target", target + "%");
+      byId("spot").textContent = "Ball on " + yardLine(scenario, scenario.position);
+      byId("target").textContent = target === 100 ? "Goal line" : "First down at " + yardLine(scenario, target);
+      byId("direction").textContent = scenario.offense + " drives right →";
+      for (const button of buttons) {
+        const play = button.dataset.play;
+        button.hidden = !Object.hasOwn(scenario.plays, play);
+        button.disabled = false;
+        button.setAttribute("aria-pressed", "false");
+        if (play === "kick") button.textContent = "Kick a " + scenario.kickYards + "-yard field goal";
+      }
+      if (decisions.has(round)) renderDecision(false);
+      if (moveFocus) byId("scenario-title").focus();
+    }
+
+    function renderDecision(moveFocus = true) {
+      const scenario = scenarios[round];
+      const { play, won } = decisions.get(round);
+      for (const button of buttons) {
+        button.disabled = true;
+        button.setAttribute("aria-pressed", String(button.dataset.play === play));
+      }
+      byId("outcome").textContent = callNames[play] + (won ? " · Simulated win" : " · Simulated loss");
+      byId("analysis").textContent = scenario.analysis;
+      byId("history").textContent = scenario.history;
+      byId("box-score").href = scenario.source;
+
+      const orderedPlays = Object.entries(scenario.plays).sort((a, b) => b[1] - a[1]);
+      byId("comparison").replaceChildren(...orderedPlays.map(([option, odds], index) => {
+        const item = document.createElement("li");
+        item.textContent = callNames[option] + " · " + odds + "% modeled win chance" +
+          (option === play ? " · Your call" : "") + (index === 0 ? " · Best odds" : "");
+        return item;
+      }));
+      byId("next").textContent = decisions.size === scenarios.length ? "See results" : "Next rivalry";
+      byId("feedback").hidden = false;
+      if (moveFocus) byId("outcome").focus();
+    }
+
+    function callPlay(play) {
+      const options = scenarios[round].plays;
+      if (decisions.has(round) || !Object.hasOwn(options, play)) return;
+      const odds = options[play];
+      decisions.set(round, { play, won: Math.random() * 100 < odds, best: odds === Math.max(...Object.values(options)) });
+      renderDecision();
+    }
+
+    function advance() {
+      if (decisions.size < scenarios.length) {
+        do { round = (round + 1) % scenarios.length; } while (decisions.has(round));
+        renderRound();
+        return;
+      }
+      byId("game").hidden = true;
+      byId("results").hidden = false;
+      const entries = [...decisions.values()];
+      const bestCount = entries.filter(decision => decision.best).length;
+      const wins = entries.filter(decision => decision.won).length;
+      byId("summary").textContent = "Best-odds calls: " + bestCount + " of " + scenarios.length +
+        " · Simulated wins: " + wins + " of " + scenarios.length;
+      byId("recap").replaceChildren(...scenarios.map((scenario, index) => {
+        const item = document.createElement("li");
+        const decision = decisions.get(index);
+        item.textContent = scenario.rivalry + " — " + callNames[decision.play] + (decision.won ? " · Win" : " · Loss");
+        return item;
+      }));
+      byId("results-title").focus();
+    }
+
+    byId("matchup").replaceChildren(...scenarios.map((scenario, index) =>
+      new Option(scenario.rivalry + " (" + scenario.year + ")", index)));
+    byId("matchup").addEventListener("change", event => {
+      round = Number(event.target.value);
+      renderRound();
+    });
+    // Both sidelines show the same symmetric yard-line numbers.
+    for (const row of document.querySelectorAll(".yard-labels")) {
+      for (const number of [10, 20, 30, 40, 50, 40, 30, 20, 10]) {
+        const label = document.createElement("span");
+        label.textContent = number;
+        row.append(label);
+      }
+    }
+    for (const button of buttons) button.addEventListener("click", () => callPlay(button.dataset.play));
+    byId("next").addEventListener("click", advance);
+    byId("restart").addEventListener("click", () => {
+      decisions.clear();
+      round = 0;
+      renderRound();
+    });
+    renderRound(false);
+  </script>
+</body>
+</html>

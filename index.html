@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ryan Sharp’s résumé, including CAD, graphic design, and leadership experience.">
+  <title>Ryan Sharp | Résumé</title>
+  <link rel="stylesheet" href="typography.css">
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.65 system-ui, sans-serif;
+      color: var(--byu-navy);
+      background: var(--byu-ice);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header {
+      background: linear-gradient(120deg, var(--byu-navy), var(--byu-royal));
+      color: #fff;
+      padding: clamp(3rem, 9vw, 6rem) 1.5rem;
+    }
+    .container { max-width: 68rem; margin-inline: auto; }
+    h1, h2, h3 { margin: 0; line-height: 1.2; }
+    h1 { font-size: clamp(2.75rem, 8vw, 5.5rem); }
+    header p { color: #d1e2f8; margin: .65rem 0 0; font-size: 1.15rem; }
+    main { padding: 2rem 1.5rem 4rem; }
+    .resume {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .column { display: grid; gap: 1.5rem; }
+    section {
+      background: #fff;
+      border: 1px solid #dce5ef;
+      border-radius: .8rem;
+      padding: clamp(1.2rem, 3vw, 2rem);
+    }
+    h2 { font-size: 1.5rem; margin-bottom: 1.15rem; color: #132742; }
+    h3 { font-size: 1.06rem; }
+    article + article { border-top: 1px solid #dce5ef; margin-top: 1.3rem; padding-top: 1.3rem; }
+    .details { color: #435b77; margin: .25rem 0 .65rem; }
+    ul { padding-left: 1.25rem; margin: .5rem 0 0; }
+    li + li { margin-top: .3rem; }
+    .references { margin: 0; }
+    .references dt { font-weight: 650; }
+    .references dd { margin: 0 0 .65rem; }
+    .references dd:last-child { margin-bottom: 0; }
+    a { color: #1c548d; text-underline-offset: .15em; }
+    a:focus-visible { outline: 2px solid #1c548d; outline-offset: 3px; }
+    @media (max-width: 44rem) {
+      .resume { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Ryan Sharp</h1>
+      <p>CAD design, graphic design, and team leadership</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="resume">
+      <div class="column">
+        <section aria-labelledby="experience">
+          <h2 id="experience">Experience</h2>
+          <article>
+            <h3>CAD and Graphic Designer</h3>
+            <p class="details">Sharp’s Tarps Inc. · 2019–present</p>
+            <ul>
+              <li>Produce accurate CAD drawings and graphics that meet project specifications.</li>
+              <li>Find simpler ways to complete complex design tasks.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Missionary and Team Leader</h3>
+            <p class="details">The Church of Jesus Christ of Latter-day Saints · 2022–2024</p>
+            <ul>
+              <li>Coordinated logistics and served in leadership, training, and social media roles.</li>
+              <li>Created social media content for outreach.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Student Body Design Officer</h3>
+            <p class="details">Viewmont High School · 2022</p>
+            <ul>
+              <li>Painted weekly banners for school events and activities.</li>
+              <li>Designed flyers, bulletins, and school merchandise.</li>
+            </ul>
+          </article>
+        </section>
+      </div>
+      <div class="column">
+        <section aria-labelledby="education">
+          <h2 id="education">Education</h2>
+          <article>
+            <h3>Brigham Young University</h3>
+            <p class="details">Undergraduate student</p>
+          </article>
+          <article>
+            <h3>Viewmont High School</h3>
+            <p class="details">High school diploma</p>
+            <ul>
+              <li>High Honor Roll</li>
+              <li>Honors Citizenship</li>
+              <li>3.85+ GPA</li>
+            </ul>
+          </article>
+        </section>
+        <section aria-labelledby="skills">
+          <h2 id="skills">Skills and honors</h2>
+          <ul>
+            <li>CAD drafting and graphic design</li>
+            <li>Print and social media design</li>
+            <li>Team leadership, training, and logistics</li>
+            <li>Eagle Scout</li>
+          </ul>
+        </section>
+        <section aria-labelledby="references">
+          <h2 id="references">Employer references</h2>
+          <dl class="references">
+            <dt>Brandt Sharp</dt>
+            <dd><a href="tel:+18017188898">(801) 718-8898</a></dd>
+            <dt>Gordon McPhail</dt>
+            <dd><a href="tel:+18015608002">(801) 560-8002</a></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

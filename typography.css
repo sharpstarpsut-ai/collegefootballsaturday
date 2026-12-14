@@ -1,0 +1,21 @@
+@font-face {
+  font-family: Freshman;
+  src: url("freshman.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --byu-navy: #002255;
+  --byu-royal: #0047ba;
+  --byu-ice: #f0f5ff;
+  --college-heading: Freshman, "Arial Black", sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--college-heading);
+  font-style: normal;
+  font-weight: 400;
+  text-transform: uppercase;
+}
