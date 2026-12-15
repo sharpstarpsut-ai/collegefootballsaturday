@@ -1,0 +1,25 @@
+body {
+  background-color: #f0f5ff;
+  color: #002255;
+  font-family: Arial, sans-serif;
+}
+.intro {
+padding: 1.5rem;
+}
+.game-day {
+max-width: 60rem;
+margin: 1rem auto;
+}
+.media {
+display: grid;
+gap: 1rem;
+grid-template-columns: minmax(0,1fr);
+}
+img, iframe {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+img {
+  height: auto;
+}
